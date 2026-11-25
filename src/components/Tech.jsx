@@ -6,27 +6,27 @@ const skillCategories = [
     skills: [
       {
         name: "HTML",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
       },
       {
         name: "CSS",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
       },
       {
         name: "JavaScript",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
       },
       {
         name: "Tailwind CSS",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
       },
       {
         name: "Bootstrap",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg",
       },
       {
         name: "React",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg",
       },
     ],
   },
@@ -35,11 +35,11 @@ const skillCategories = [
     skills: [
       {
         name: "Node.js",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg",
       },
       {
         name: "Express",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg",
       },
     ],
   },
@@ -48,11 +48,11 @@ const skillCategories = [
     skills: [
       {
         name: "MySQL",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg",
       },
       {
         name: "MongoDB",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg",
       },
     ],
   },
@@ -61,15 +61,15 @@ const skillCategories = [
     skills: [
       {
         name: "Git",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg",
       },
       {
         name: "GitHub",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg",
       },
       {
         name: "Postman",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg",
       },
     ],
   },
@@ -77,43 +77,45 @@ const skillCategories = [
 
 const Tech = () => {
   return (
-    <section id="skills" className="py-20 sm:py-28">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="reveal">
-          <SectionHeading
-            label="Skills"
-            title="Tech Stack"
-            description="Tools and technologies I work with."
-          />
+    <section id="skills" className="py-20 sm:py-28 bg-white">
+      <div className="shell">
+        <SectionHeading
+          title="Tech stack"
+          description="Tools and technologies I work with."
+        />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {skillCategories.map((category) => (
-              <div key={category.title}>
-                <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">
-                  {category.title}
-                </h3>
-                <div className="space-y-2">
+        <dl className="divide-y divide-line border-y border-line">
+          {skillCategories.map((category) => (
+            <div
+              key={category.title}
+              className="grid gap-4 lg:gap-10 py-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-center"
+            >
+              <dt className="text-xl font-bold tracking-tight text-brand">
+                {category.title}
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2.5">
                   {category.skills.map((skill) => (
-                    <div
+                    <li
                       key={skill.name}
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-lg border border-slate-100 bg-white transition-all duration-200 hover:border-teal-200 hover:bg-teal-50/30 group"
+                      className="flex items-center gap-3 h-13 px-4 rounded-xl bg-mist font-semibold"
                     >
                       <img
                         src={skill.logo}
-                        alt={`${skill.name} icon`}
-                        className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-6"
                         loading="lazy"
                       />
-                      <span className="text-sm font-medium text-slate-700">
-                        {skill.name}
-                      </span>
-                    </div>
+                      {skill.name}
+                    </li>
                   ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

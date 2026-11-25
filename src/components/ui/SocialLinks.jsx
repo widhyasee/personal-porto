@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { profile } from "../../data/profile";
 
 const socialLinks = [
   {
@@ -15,26 +16,20 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:faridasee8@gmail.com",
+    href: `mailto:${profile.email}`,
     icon: Mail,
     external: false,
   },
 ];
 
+const variants = {
+  default: "border-line bg-white text-ink hover:border-brand hover:text-brand",
+  dark: "border-white/20 text-white hover:border-brand-bright hover:text-brand-bright",
+};
+
 const SocialLinks = ({ variant = "default", className = "" }) => {
-  const baseStyles =
-    "inline-flex items-center justify-center p-3 rounded-xl border transition-all duration-300 hover:-translate-y-0.5";
-
-  const variants = {
-    default:
-      "border-slate-200 text-slate-600 hover:border-teal-300 hover:text-teal-600 hover:bg-teal-50",
-    dark: "border-slate-700 text-slate-400 hover:border-teal-400 hover:text-teal-400 hover:bg-teal-900/20",
-    minimal:
-      "border-transparent text-slate-500 hover:text-teal-600 p-2",
-  };
-
   return (
-    <div className={`flex gap-3 ${className}`}>
+    <div className={`flex gap-2 ${className}`}>
       {socialLinks.map((link) => (
         <a
           key={link.label}
@@ -42,9 +37,9 @@ const SocialLinks = ({ variant = "default", className = "" }) => {
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noopener noreferrer" : undefined}
           aria-label={link.label}
-          className={`${baseStyles} ${variants[variant]}`}
+          className={`inline-flex items-center justify-center size-12 rounded-xl border transition-colors duration-200 ${variants[variant]}`}
         >
-          <link.icon size={20} strokeWidth={1.8} />
+          <link.icon size={20} strokeWidth={1.8} aria-hidden="true" />
         </a>
       ))}
     </div>

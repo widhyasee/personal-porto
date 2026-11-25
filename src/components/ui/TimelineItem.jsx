@@ -1,22 +1,37 @@
-const TimelineItem = ({ title, subtitle, date, description }) => {
+const TimelineItem = ({
+  title,
+  company,
+  employment,
+  start,
+  end,
+  current,
+  description,
+}) => {
   return (
-    <div className="relative pl-8 pb-8 last:pb-0 group">
-      <div className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-teal-500 ring-4 ring-white transition-transform duration-300 group-hover:scale-125" />
-
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 mb-2">
-        <div>
-          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-          <p className="text-sm text-teal-600 font-medium">
-            {subtitle}
+    <li className="py-6 grid gap-x-10 gap-y-3 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div>
+        <h4 className="text-lg sm:text-xl font-bold tracking-tight">{title}</h4>
+        <p className="mt-1 text-muted">
+          <span className="font-semibold text-ink">{company}</span>, {employment}
+        </p>
+        {description && (
+          <p className="mt-3 max-w-[65ch] text-muted leading-relaxed">
+            {description}
           </p>
-        </div>
-        <span className="text-sm text-slate-400 italic whitespace-nowrap">
-          {date}
-        </span>
+        )}
       </div>
 
-      <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
-    </div>
+      <p className="order-first md:order-none md:text-right md:whitespace-nowrap text-sm leading-7 text-muted">
+        {start} –{" "}
+        {current ? (
+          <span className="inline-block px-2.5 rounded-md bg-brand text-white font-semibold">
+            Now
+          </span>
+        ) : (
+          <span className="whitespace-nowrap">{end}</span>
+        )}
+      </p>
+    </li>
   );
 };
 

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Nav from "./components/Nav.jsx";
 import Header from "./components/Header.jsx";
 import About from "./components/About.jsx";
@@ -9,30 +8,11 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
 const App = () => {
-  useEffect(() => {
-    const reveals = document.querySelectorAll(".reveal");
-    if (!reveals.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    reveals.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className="font-inter">
+    <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
       >
         Skip to content
       </a>
@@ -46,7 +26,7 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 };
 

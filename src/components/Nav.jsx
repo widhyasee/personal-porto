@@ -1,14 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-
-const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
+import { navItems } from "../data/profile";
 
 const Nav = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -16,9 +8,8 @@ const Nav = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -28,16 +19,15 @@ const Nav = () => {
       .map((item) => document.querySelector(item.href))
       .filter(Boolean);
 
+    // A thin band 40% down the viewport: whichever section crosses it is
+    // active, however tall that section is.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            if (id) setActiveSection(id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.3, rootMargin: "-80px 0px -50% 0px" }
+      { rootMargin: "-40% 0px -59% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -45,89 +35,97 @@ const Nav = () => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const handleResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", handleResize);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", handleResize);
     };
   }, [menuOpen]);
 
-  const handleNavClick = () => setMenuOpen(false);
-
   return (
-    <nav
-      className={`fixed z-50 top-0 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-md border-b border-slate-100"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between px-6">
-        {/* Logo */}
-        <a href="#home" className="text-xl font-bold tracking-tight text-slate-900">
-          Farid<span className="text-teal-500">.</span>
-        </a>
+    <header className="fixed z-50 inset-x-0 top-0">
+      <div
+        className={`border-b transition-colors duration-300 ${
+          scrolled || menuOpen
+            ? "bg-white border-line"
+            : "bg-transparent border-transparent"
+        }`}
+      >
+        <nav
+          aria-label="Main"
+          className="shell h-16 flex items-center justify-between"
+        >
+          <a
+            href="#home"
+            onClick={() => setMenuOpen(false)}
+            className="text-xl font-extrabold tracking-tight"
+          >
+            Farid<span className="text-brand-bright">.</span>
+          </a>
 
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => {
+              const active = activeSection === item.href.slice(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    aria-current={active ? "true" : undefined}
+                    className={`block px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 ${
+                      active
+                        ? "bg-mist text-brand"
+                        : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <button
+            type="button"
+            className="md:hidden -mr-2.5 p-2.5"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </nav>
+      </div>
+
+      <div
+        id="mobile-menu"
+        className={`md:hidden fixed inset-x-0 top-16 bottom-0 bg-white overflow-y-auto transition-[opacity,visibility] duration-200 ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <ul className="shell py-4">
           {navItems.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className={`relative text-sm font-medium transition-colors duration-200 ${
+                onClick={() => setMenuOpen(false)}
+                className={`block py-3 text-3xl font-extrabold tracking-tight ${
                   activeSection === item.href.slice(1)
-                    ? "text-teal-600"
-                    : "text-slate-500 hover:text-slate-900"
-                }`}
-              >
-                {item.label}
-                <span
-                  className={`absolute -bottom-1 left-0 h-[2px] bg-teal-500 transition-all duration-300 ${
-                    activeSection === item.href.slice(1)
-                      ? "w-full"
-                      : "w-0"
-                  }`}
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          className="md:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden fixed inset-x-0 top-16 bottom-0 bg-white/95 backdrop-blur-md transition-all duration-300 ${
-          menuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <ul className="flex flex-col px-6 py-6 gap-1">
-          {navItems.map((item, index) => (
-            <li
-              key={item.href}
-              className={`transition-all duration-200 ${
-                menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
-              }`}
-              style={{ transitionDelay: `${menuOpen ? index * 50 : 0}ms` }}
-            >
-              <a
-                href={item.href}
-                onClick={handleNavClick}
-                className={`block py-3 text-base font-medium border-b border-slate-100 last:border-0 transition-colors ${
-                  activeSection === item.href.slice(1)
-                    ? "text-teal-600"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "text-brand"
+                    : "text-ink"
                 }`}
               >
                 {item.label}
@@ -136,7 +134,7 @@ const Nav = () => {
           ))}
         </ul>
       </div>
-    </nav>
+    </header>
   );
 };
 

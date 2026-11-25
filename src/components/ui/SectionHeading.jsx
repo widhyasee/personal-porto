@@ -1,18 +1,9 @@
-const SectionHeading = ({ label, title, description, className = "" }) => {
+const SectionHeading = ({ title, description }) => {
   return (
-    <div className={`mb-12 ${className}`}>
-      {label && (
-        <span className="text-teal-600 text-sm font-semibold uppercase tracking-widest mb-3 block">
-          {label}
-        </span>
-      )}
-      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-        {title}
-      </h2>
+    <div className="mb-12 lg:mb-16">
+      <h2 className="section-title">{title}</h2>
       {description && (
-        <p className="mt-3 text-slate-500 text-lg max-w-2xl">
-          {description}
-        </p>
+        <p className="mt-4 text-muted text-lg max-w-2xl">{description}</p>
       )}
     </div>
   );

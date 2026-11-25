@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import TimelineItem from "./TimelineItem";
 
+const formatDate = ({ month, year }) =>
+  [month, year].filter(Boolean).join(" ");
+
 const Timeline = ({ endpoint, dataKey }) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,34 +37,35 @@ const Timeline = ({ endpoint, dataKey }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
-      </div>
+      <p className="py-6 text-muted" role="status">
+        Loading…
+      </p>
     );
   }
 
   if (error) {
     return (
-      <p className="text-center text-slate-400 py-8 text-sm">
-        Unable to load data.
+      <p className="py-6 text-muted" role="alert">
+        This list didn&apos;t load. Refresh the page to try again.
       </p>
     );
   }
 
   return (
-    <div className="space-y-0">
-      <div className="border-l-2 border-slate-200">
-        {data.map((item) => (
-          <TimelineItem
-            key={item.id}
-            title={item.title}
-            subtitle={`${item.company} · ${item.employment}`}
-            date={`${item.stardate[0].month} ${item.stardate[0].year} — ${item.enddate[0].month} ${item.enddate[0].year}`}
-            description={item.description}
-          />
-        ))}
-      </div>
-    </div>
+    <ol className="divide-y divide-line border-y border-line">
+      {data.map((item) => (
+        <TimelineItem
+          key={item.id}
+          title={item.title}
+          company={item.company}
+          employment={item.employment}
+          start={formatDate(item.stardate[0])}
+          end={formatDate(item.enddate[0])}
+          current={item.enddate[0].month === "Current"}
+          description={item.description}
+        />
+      ))}
+    </ol>
   );
 };
 

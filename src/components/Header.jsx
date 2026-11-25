@@ -1,66 +1,62 @@
-import TextType from "../bits/TextType";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import portrait from "../assets/img/portrait.webp";
+import { profile } from "../data/profile";
 
 const Header = () => {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center bg-white"
-    >
-      <div className="max-w-6xl mx-auto px-6 py-24 text-center">
-        {/* Eyebrow */}
-        <div className="animate-fade-in-up delay-100 mb-6">
-          <span className="inline-block px-4 py-1.5 text-xs font-medium tracking-wider uppercase text-teal-700 bg-teal-50 border border-teal-100 rounded-full">
-            Frontend Developer
-          </span>
+    <section id="home" className="bg-white">
+      <div className="shell pt-28 pb-16 sm:pb-24 lg:pt-32 grid gap-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16 items-end">
+        <div className="lg:pb-6">
+          <p className="rise text-lg font-semibold text-brand">
+            {profile.role}
+          </p>
+
+          <h1 className="rise mt-4 font-extrabold text-[clamp(3.5rem,2rem+6.6vw,7.75rem)] leading-[0.95] tracking-[-0.045em]">
+            Hi, I&rsquo;m
+            <br />
+            Farid<span className="text-brand-bright">.</span>
+          </h1>
+
+          <p className="rise rise-2 mt-8 max-w-[34rem] text-lg sm:text-xl leading-relaxed text-muted">
+            I build web interfaces. Right now I&rsquo;m a{" "}
+            <span className="font-semibold text-ink">
+              {profile.currentRole}
+            </span>{" "}
+            at{" "}
+            <span className="font-semibold text-ink">
+              {profile.currentCompany}
+            </span>
+            .
+          </p>
+
+          <div className="rise rise-3 mt-10 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="btn bg-brand text-white hover:bg-deep"
+            >
+              View my work
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a
+              href="#contact"
+              className="btn border border-line hover:border-brand hover:text-brand"
+            >
+              Get in touch
+            </a>
+          </div>
         </div>
 
-        {/* Name */}
-        <h1 className="animate-fade-in-up delay-200 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-slate-900 tracking-tight leading-none mb-4">
-          Hi, I&apos;m{" "}
-          <span className="text-teal-500">Farid</span>
-        </h1>
-
-        {/* Subtitle */}
-        <div className="animate-fade-in-up delay-300 text-xl sm:text-2xl md:text-3xl text-slate-500 font-light mb-10">
-          <TextType
-            text={[
-              "Frontend Enthusiast",
-              "Problem Solver",
-              "Continuous Learner",
-            ]}
-            speed={80}
-            eraseSpeed={40}
-            cursorCharacter="|"
+        {/* The head rises above the panel, the jacket is clipped by its base */}
+        <div className="relative w-full max-w-[26rem] lg:max-w-none mx-auto overflow-hidden rounded-b-[2rem]">
+          <div className="absolute inset-x-0 bottom-0 top-[16%] rounded-[2rem] bg-brand-bright" />
+          <img
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            width={864}
+            height={1016}
+            fetchPriority="high"
+            className="portrait-in relative block w-full h-auto"
           />
-        </div>
-
-        {/* CTA */}
-        <div className="animate-fade-in-up delay-400 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 px-7 py-3 bg-teal-500 text-white text-sm font-semibold rounded-lg hover:bg-teal-600 transition-all duration-300 hover:-translate-y-0.5 shadow-sm shadow-teal-200"
-          >
-            View My Work
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3 border border-slate-200 text-slate-700 text-sm font-semibold rounded-lg hover:border-teal-300 hover:text-teal-600 transition-all duration-300"
-          >
-            Get in Touch
-          </a>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="animate-fade-in delay-600 mt-16">
-          <a
-            href="#about"
-            aria-label="Scroll to about section"
-            className="inline-flex flex-col items-center gap-2 text-slate-400 hover:text-teal-500 transition-colors duration-300"
-          >
-            <span className="text-xs tracking-wider uppercase">Scroll</span>
-            <ArrowDown size={16} className="animate-bounce" />
-          </a>
         </div>
       </div>
     </section>
